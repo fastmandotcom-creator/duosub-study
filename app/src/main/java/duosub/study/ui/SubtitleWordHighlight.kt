@@ -77,13 +77,17 @@ internal fun subtitleWordSpans(
     return spans
 }
 
+/** A soft tint behind the spoken word, so karaoke stays readable over a busy video frame. */
+internal const val SPOKEN_WORD_BACKGROUND_ALPHA = 0.22f
+
 /**
  * Renders subtitle text with optional Word Learning POS colors and real-time
  * spoken-word karaoke highlighting.
  *
  * When [wordLearningEnabled] is true, each word is tinted by its Part of Speech
- * (Issue #42 V1), and the currently spoken word is given a distinct bold underline
- * so grammar analysis and playback progress coexist cleanly without color conflict.
+ * (Issue #42 V1), and the currently spoken word gets an underline only, so grammar
+ * analysis and playback progress coexist without a color conflict. Without POS
+ * colors, the spoken word gets the highlight color plus a soft background tint.
  */
 internal fun annotatedSubtitleText(
     text: String,
@@ -170,10 +174,11 @@ internal fun annotatedSubtitleText(
                     activeSpan.end,
                 )
             } else {
-                // Standard mode: highlight color tint and underline
+                // Standard mode: highlight color, underline and a soft background tint.
                 addStyle(
                     SpanStyle(
                         color = highlightColor,
+                        background = highlightColor.copy(alpha = SPOKEN_WORD_BACKGROUND_ALPHA),
                         textDecoration = TextDecoration.Underline,
                     ),
                     activeSpan.start,

@@ -278,6 +278,12 @@ internal fun PairedReadingFocusLine(
  */
 internal const val READ_PAIR_FOCUS_SCALE = 1f
 
+/**
+ * Both lines of the row being read share one weight, so the translation reads as the pair of the
+ * spoken original instead of a quieter caption underneath it.
+ */
+internal fun subtitleLineWeight(active: Boolean): FontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal
+
 /** The third line: plain text (no word taps) in the translation's color, a little smaller; right to left by its own script. */
 @Composable
 internal fun ThirdLineText(
@@ -363,11 +369,7 @@ private fun OriginalCardText(
                 TextStyle(
                     fontSize = (17 * fontScale).sp,
                     lineHeight = (22 * fontScale).sp,
-                    fontWeight =
-                        when {
-                            active -> FontWeight.SemiBold
-                            else -> FontWeight.Normal
-                        },
+                    fontWeight = subtitleLineWeight(active),
                     color = originalColor,
                 ),
             languageCode = resolvedSourceLanguage,
@@ -387,11 +389,7 @@ private fun OriginalCardText(
             style = LocalTextStyle.current.inLineDirection(),
             fontSize = (17 * fontScale).sp,
             lineHeight = (22 * fontScale).sp,
-            fontWeight =
-                when {
-                    active -> FontWeight.SemiBold
-                    else -> FontWeight.Normal
-                },
+            fontWeight = subtitleLineWeight(active),
             color = originalColor,
         )
     }
@@ -465,7 +463,7 @@ private fun TranslatedCardText(
                 TextStyle(
                     fontSize = (14 * fontScale).sp,
                     lineHeight = (18 * fontScale).sp,
-                    fontWeight = FontWeight.Normal,
+                    fontWeight = subtitleLineWeight(active),
                     color = translatedColor,
                 ),
             languageCode = targetLanguage,
@@ -486,7 +484,7 @@ private fun TranslatedCardText(
             style = LocalTextStyle.current.inLineDirection(),
             fontSize = (14 * fontScale).sp,
             lineHeight = (18 * fontScale).sp,
-            fontWeight = FontWeight.Normal,
+            fontWeight = subtitleLineWeight(active),
             color = translatedColor,
         )
     }

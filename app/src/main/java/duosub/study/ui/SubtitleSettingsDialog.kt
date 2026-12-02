@@ -638,6 +638,7 @@ internal fun SubtitleSettingsDialog(
                             valueRange = fontScaleRange,
                             steps = fontScaleSteps,
                         )
+                        CaptionFormatSettings(captionFormat, onCaptionFormatChange)
                         CaptionVisibilitySettings()
                         TranslationPositionSettings(translationPosition, onTranslationPositionChange)
                         TranscriptFollowSettings(transcriptFollow, onTranscriptFollowChange)
@@ -744,8 +745,6 @@ internal fun SubtitleSettingsDialog(
                                 onReset = onResetPortraitPanelPosition,
                                 peekSlider = peek.panelPositionSlider,
                             )
-                            SettingsSectionDivider()
-                            CaptionFormatSettings(captionFormat, onCaptionFormatChange)
                             SettingsSectionDivider()
                             ThirdLineSettings(thirdLine, onThirdLineChange, languagePicker::open)
                             SettingsSectionDivider()

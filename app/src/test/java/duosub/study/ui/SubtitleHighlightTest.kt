@@ -2,6 +2,7 @@ package duosub.study.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import duosub.study.data.ChineseMorphology
 import duosub.study.data.EnglishMorphology
@@ -69,7 +70,7 @@ class SubtitleWordHighlightTest {
         assertEquals("changes", "changes being applied on web".substring(spans[0].start, spans[0].end))
     }
 
-    @Test fun spokenWordUsesColorAndUnderlineWithoutBold() {
+    @Test fun spokenWordUsesColorUnderlineAndSoftBackgroundWithoutBold() {
         val segment =
             SubtitleSegment(
                 id = 1,
@@ -93,6 +94,7 @@ class SubtitleWordHighlightTest {
         val style = annotated.spanStyles.single().item
 
         assertEquals(Color.Yellow, style.color)
+        assertEquals(Color.Yellow.copy(alpha = SPOKEN_WORD_BACKGROUND_ALPHA), style.background)
         assertEquals(TextDecoration.Underline, style.textDecoration)
         assertEquals(null, style.fontWeight)
     }
@@ -353,5 +355,10 @@ class SubtitleWordHighlightTest {
                 languageCode = "en",
             )
         assertTrue("Active sentence should have POS spans", activeAnnotated.spanStyles.isNotEmpty())
+    }
+
+    @Test fun theReadRowUsesTheSameEmphasisWeightForBothLanguages() {
+        assertEquals(FontWeight.Normal, subtitleLineWeight(active = false))
+        assertEquals(FontWeight.SemiBold, subtitleLineWeight(active = true))
     }
 }
