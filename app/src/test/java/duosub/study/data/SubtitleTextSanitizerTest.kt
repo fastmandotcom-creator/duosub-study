@@ -34,6 +34,7 @@ class SubtitleTextSanitizerTest {
     @Test
     fun gluedAngleMarksKeepTheWord() {
         assertEquals("cool", SubtitleTextSanitizer.sanitize("cool<3"))
+        assertEquals("sad", SubtitleTextSanitizer.sanitize("sad</3"))
         assertEquals("yes", SubtitleTextSanitizer.sanitize("yes>"))
     }
 
@@ -55,10 +56,10 @@ class SubtitleTextSanitizerTest {
     }
 
     @Test
-    fun aRunOfEllipsesIsCollapsedToOne() {
+    fun aRunOfEllipsesIsDroppedButAWordKeepsItsEllipsis() {
         // A whole token that is only dots/ellipsis is dropped; a word's trailing ellipsis survives.
         assertEquals("thinking", SubtitleTextSanitizer.sanitize("thinking ……"))
-        assertEquals("maybe", SubtitleTextSanitizer.sanitize("maybe..."))
+        assertEquals("maybe...", SubtitleTextSanitizer.sanitize("maybe..."))
     }
 
     @Test

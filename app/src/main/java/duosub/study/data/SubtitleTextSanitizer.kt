@@ -31,8 +31,8 @@ internal object SubtitleTextSanitizer {
     /** A bracketed note or a lone music note: `[applause]`, `(music)`, `♪`. */
     private val SOUND_NOTE = Regex("^[\\[\\(][^\\]\\)]{0,24}[\\]\\)]$|\\u266A\\u266B", RegexOption.IGNORE_CASE)
 
-    /** A stray angle mark attached to a word; the word is kept, the mark dropped. */
-    private val GLUED_ANGLE = Regex("<|>")
+    /** A stray angle mark attached to a word, including the `<3` heart; the word is kept. */
+    private val GLUED_ANGLE = Regex("<\\/?3|>|<")
 
     /** Everything a spoken caption is made of: letters/digits of the spoken scripts, spaces, and
      * the punctuation that real captions use. Anything else (emoji, private-use, stray symbols)
