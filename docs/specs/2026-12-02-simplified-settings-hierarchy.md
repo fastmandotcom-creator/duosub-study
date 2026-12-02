@@ -146,8 +146,11 @@ version constant is edited.
   after clearing the pre-existing ktlint debt on `main` (no budget increase).
 - Complexity: `./gradlew complexityCheck` passed locally after correcting the stale
   `DuoSubApp.kt` baseline path to `DualSubApp.kt` (same exemption, no new allowance).
-- Unit tests, lint, APK build, managed-device tests: CI-only (no local Android SDK at the time);
-  manual Android build workflow run `46806002661` is the evidence path. Earlier runs
-  `46802934963` (format + v2 test import) and `46803981654` (stale detekt baseline; device job
-  canceled by the newer run) failed and are superseded, not counted as passed.
+- Unit tests: the full `testDebugUnitTest` suite passed locally (1142 tests) after the Android SDK
+  was installed on 2026-12-02, including `SettingsPageMemoryTest` and `SettingsSectionsTest`.
+- Lint and APK build: local `lintDebug assembleDebug assembleDebugAndroidTest` and the manual
+  Android build workflow are the evidence path; final results recorded after the run.
+- Managed-device tests: CI only (API 36 image). Earlier runs `46802934963` (format + v2 test
+  import) and `46803981654` (stale detekt baseline; device job canceled by the newer run) failed
+  and are superseded, not counted as passed.
 - Physical-device and live-YouTube checks: not run by this agent.

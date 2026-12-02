@@ -26,6 +26,9 @@ context for later practice. See the [product guide](../../README.md) for feature
   make the entire app offline or prevent Android backup of local study data.
 - Preserve existing users' vocabulary, review progress, settings, and migrations.
   Keep production signing continuity so official releases can update installed apps.
+- Keep the player the product: watching, reading the original and translation as one
+  pair, replaying a line, and saving a word happen on the video. Settings stay a short,
+  learning-first page; rare configuration lives one deliberate tap away.
 - Prioritize readable subtitles, accessible controls, useful error recovery, and
   mobile usability in portrait, landscape, and fullscreen.
 - Prefer focused improvements over architecture complexity. Preserve the
