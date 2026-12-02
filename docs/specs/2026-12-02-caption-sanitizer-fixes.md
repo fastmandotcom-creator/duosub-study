@@ -52,6 +52,9 @@ Both failures predate the settings and reading-comfort changes on `main`.
 
 ## Validation result
 
-- Targeted unit test: passed locally (Android SDK installed 2026-12-02).
-- Full unit suite, formatting, complexity, CI: pending at the time of this record; updated after
-  the run.
+- Targeted `SubtitleTextSanitizerTest`: passed locally.
+- Full `testDebugUnitTest` suite: passed locally, 1142 tests, after the Android SDK was installed
+  on 2026-12-02.
+- Formatting ratchet: passed locally.
+- Complexity and CI: the manual Android build workflow is the evidence path; recorded after the
+  final run.

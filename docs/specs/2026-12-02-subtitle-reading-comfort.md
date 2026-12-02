@@ -103,7 +103,10 @@ build verification. No Gradle version constant is edited.
 
 ## Validation result
 
+- Unit tests: `SubtitleWordHighlightTest` passed locally, then the full `testDebugUnitTest` suite
+  passed locally (1142 tests) after the Android SDK was installed on 2026-12-02.
 - Formatting ratchet: passed locally after the change.
-- Unit tests, lint, APK build, managed-device tests: not run locally (no Android SDK); the manual
-  Android build workflow is the evidence path.
-- Physical-device and live-YouTube reading quality: not verified by this agent.
+- Lint, APK build, managed-device tests: the manual Android build workflow is the evidence path;
+  local lint/build and CI results are recorded after the final run.
+- Physical-device and live-YouTube reading quality: not verified by this agent; the 22% tint and
+  the shared weight still need an owner look on a real video frame.

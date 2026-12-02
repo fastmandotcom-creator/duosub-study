@@ -2,7 +2,7 @@
 
 ## Project
 
-Android app (`:app`, package `duosub.study`) with a separate test-only `:benchmark` module: Kotlin 2.3.21, Jetpack Compose / Material 3, AGP 9.3.2, committed Gradle 9.5 wrapper (no local Gradle needed), JDK 17, compile/target SDK 36, minSdk 26.
+Android app (`:app`, package `duosub.study`) with a separate test-only `:benchmark` module: Kotlin 2.3.21, Jetpack Compose / Material 3, AGP 9.3.2, committed Gradle 9.5 wrapper (no local Gradle needed), JDK 17, compile SDK 37, target SDK 36, minSdk 26.
 
 ## Commands (Windows)
 
@@ -13,6 +13,7 @@ Android app (`:app`, package `duosub.study`) with a separate test-only `:benchma
 ```
 
 - Managed-device tests require the API 36 AOSP x86_64 system image. On headless hosts add `-Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect` (CI also passes `--no-parallel --max-workers=2`).
+- Local builds without CI: install Android SDK platform 37 and build-tools 36, put `sdk.dir` in the gitignored `local.properties`, then run the same `gradlew` tasks (`./gradlew` on macOS/Linux). Unit tests, lint and `assembleDebug` need no emulator.
 - Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Development workflow
@@ -74,6 +75,8 @@ See [Continuous integration and releases](docs/releasing.md) for versioning and 
 
 - Every screen, panel, dialog, sheet and overlay uses the app theme: `DuoSubTheme` (`ui/theme/Theme.kt`): dark teal by default, or the App colors the user picked (Black, Navy, Slate, Plum, Forest, or Light), with the user's accent. The overlay on the video stays dark on every theme; subtitle and part-of-speech colors use darker shades on light cards (owner decision 2026-10-16). UI drawn outside `DuoSubApp`, such as overlays that `LearningPlayerRoot` places beside it, wraps itself in `DuoSubTheme`; otherwise Material's light purple defaults show (`AiAssistantPanelUiTest` checks the assistant panel's color).
 - Take colors from `MaterialTheme.colorScheme` roles, never from Material's defaults or new hex literals. If a component needs a role that `dualSubColorScheme` leaves at Material's purple default (for example `tertiary`), set that role in `Theme.kt` instead of coloring the component directly. The amber/red problem tints in `OnlineTranslationNotice.kt` and `AiAssistantUi.kt` (darker on the light theme) are the only shared status colors. Check a UI change on the Light theme too.
+- Settings are learning-first (owner request 2026-12-02, [spec](docs/specs/2026-12-02-simplified-settings-hierarchy.md)): Languages, Reading and Default view stay visible, Caption format lives in Reading, and the eight rare sections stay under one collapsed Advanced settings card. Keep every setting reachable and page memory working.
+- Reading comfort (owner request 2026-12-02, [spec](docs/specs/2026-12-02-subtitle-reading-comfort.md)): the active row gives its original and translation the same weight; the spoken word gets a soft tint only when POS colors are off. The paired-reading focus itself stays at 1.0x with no weight change (owner fix 2026-11-06).
 - Every dialog has an X at the top right (owner request 2026-10-30, [spec](docs/specs/2026-10-30-dialog-close-button.md)): use `DialogTitle` (or `CloseIconButton` in a full-screen header) from `ui/DialogClose.kt`. The X only closes, like Back or Cancel; a lone Close/Cancel/Back button goes, real choices stay. No X on the Security update dialog or on confirmations the person must answer (delete, clear, reset), nor on TV-layout dialogs, where text buttons suit the remote. A dialog with typed text asks before dropping changed text (`DiscardChangesDialog`).
 - Before handing off a UI change, look at it in the screenshots the Compose tests save (`saveUiEvidence`) or on a device, and check that it matches the screens around it.
 
