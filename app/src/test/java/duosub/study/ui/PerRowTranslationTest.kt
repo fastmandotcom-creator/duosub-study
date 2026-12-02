@@ -11,7 +11,9 @@ import org.junit.Test
  * per-row contract; quality over cost, no proportional fallback).
  */
 class PerRowTranslationTest {
-    private val sentence = "According to the young man, he carefully closed the lid of the toilet before flushing to ensure the water did not splash."
+    private val sentence =
+        "According to the young man, he carefully closed the lid of the toilet before " +
+            "flushing to ensure the water did not splash."
     private val cut1 = sentence.indexOf("he carefully")
     private val cut2 = sentence.indexOf("before flushing")
     private val rows =
@@ -39,7 +41,10 @@ class PerRowTranslationTest {
         val row = rows[0]
         val repeated = listOf(row, row, row.copy(id = 99))
         val shown = withTranslation(repeated, 1, "Theo chàng trai chia sẻ")
-        assertEquals(listOf("Theo chàng trai chia sẻ", "Theo chàng trai chia sẻ", "Theo chàng trai chia sẻ"), shown.map { it.translatedText })
+        assertEquals(
+            listOf("Theo chàng trai chia sẻ", "Theo chàng trai chia sẻ", "Theo chàng trai chia sẻ"),
+            shown.map { it.translatedText },
+        )
     }
 
     @Test

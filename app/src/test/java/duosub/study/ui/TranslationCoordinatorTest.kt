@@ -136,7 +136,15 @@ class TranslationCoordinatorTest {
                 SubtitleSegment(0, 0, 1000, "I gave up"),
                 SubtitleSegment(1, 4000, 5000, "because it was raining."),
             )
-        assertEquals(listOf("I gave up", "because it was raining."), sentenceCaptionUnits(longPause, longPause, true, generated = true).map { it.text })
+        assertEquals(
+            listOf(
+                "I gave up",
+                "because it was raining.",
+            ),
+            sentenceCaptionUnits(longPause, longPause, true, generated = true).map {
+                it.text
+            },
+        )
     }
 
     @Test fun generatedAsrJoiningGrowsTheReadableSizeCap() {

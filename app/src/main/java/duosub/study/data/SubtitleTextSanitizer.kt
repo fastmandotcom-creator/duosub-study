@@ -22,7 +22,6 @@ import java.text.Normalizer
  *    a space, or common punctuation (`. , : ; ! ? ' " - – / & % # @ ( )`).
  */
 internal object SubtitleTextSanitizer {
-
     /** A token made up only of the arrow / run markers the recognizer leaves. */
     private val RUN_MARKER = Regex("^[>\\u003C\\u00AB\\u00BB\\u2039\\u203A]+$")
 
@@ -38,18 +37,19 @@ internal object SubtitleTextSanitizer {
     /** Everything a spoken caption is made of: letters/digits of the spoken scripts, spaces, and
      * the punctuation that real captions use. Anything else (emoji, private-use, stray symbols)
      * is dropped. */
-    private val VALID_CHAR = Regex(
-        "[\\p{L}\\p{Nd}" +
-            "\\u3040-\\u30FF" + // hiragana + katakana
-            "\\u4E00-\\u9FFF" + // CJK unified ideographs
-            "\\uAC00-\\uD7AF" + // hangul syllables
-            "\\u0E00-\\u0E7F" + // thai
-            "\\s\\u00A0\\u2002\\u2009\\u2007\\u202F" + // ordinary + narrow/no-break spaces
-            "\\.,:\\;!\\?\\u00B7\\'\\u2018\\u2019\\u201A\\u201C\\u201D\\u201E\\u201F" + // quote + dot
-            "\\u002D\\u2013\\u2014\\u2026" + // dash, en dash, em dash, ellipsis
-            "\\/\\&\\%\\#\\@\\(\\)" +
-            "]",
-    )
+    private val VALID_CHAR =
+        Regex(
+            "[\\p{L}\\p{Nd}" +
+                "\\u3040-\\u30FF" + // hiragana + katakana
+                "\\u4E00-\\u9FFF" + // CJK unified ideographs
+                "\\uAC00-\\uD7AF" + // hangul syllables
+                "\\u0E00-\\u0E7F" + // thai
+                "\\s\\u00A0\\u2002\\u2009\\u2007\\u202F" + // ordinary + narrow/no-break spaces
+                "\\.,:\\;!\\?\\u00B7\\'\\u2018\\u2019\\u201A\\u201C\\u201D\\u201E\\u201F" + // quote + dot
+                "\\u002D\\u2013\\u2014\\u2026" + // dash, en dash, em dash, ellipsis
+                "\\/\\&\\%\\#\\@\\(\\)" +
+                "]",
+        )
 
     fun sanitize(text: String): String {
         if (text.isEmpty()) return text

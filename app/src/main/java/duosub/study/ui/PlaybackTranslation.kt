@@ -76,7 +76,12 @@ private fun alreadyShows(
 ): Boolean {
     val parts = rows.filter { it.originalText == row.originalText }
     if (parts.any { it.translatedText == null }) return false
-    val shown = parts.first().translatedText.orEmpty().filterNot(Char::isWhitespace)
+    val shown =
+        parts
+            .first()
+            .translatedText
+            .orEmpty()
+            .filterNot(Char::isWhitespace)
     return shown.isNotEmpty() && shown == translated.filterNot(Char::isWhitespace)
 }
 
@@ -196,8 +201,7 @@ internal fun upcomingTranslationTexts(
 }
 
 /** Everything translating [rows] sends: each display row's own text once. */
-internal fun translationTexts(rows: List<SubtitleSegment>): List<String> =
-    rows.map { it.originalText }.distinct()
+internal fun translationTexts(rows: List<SubtitleSegment>): List<String> = rows.map { it.originalText }.distinct()
 
 /** How far ahead the online engine translates in the background, past the [PREFETCH_AHEAD_MS] the window asks for. */
 internal const val BACKGROUND_PREFETCH_AHEAD_MS = 5 * 60_000L
