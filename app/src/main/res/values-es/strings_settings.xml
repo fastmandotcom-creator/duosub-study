@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">Superposición compatible con desplazamiento</string>
     <string name="settings_scroll_overlay_description">Subtítulos compactos mientras YouTube sigue desplazable para ver comentarios y recomendaciones.</string>
     <string name="settings_more_settings">Más ajustes</string>
+    <string name="settings_advanced_title">Ajustes avanzados</string>
+    <string name="settings_advanced_summary">Ajustes finos, pestañas, anuncios, actualizaciones e IA</string>
     <string name="settings_landscape_split_title">Vista dividida en horizontal</string>
     <string name="settings_landscape_split_description">Con la superposición horizontal desactivada, muestra la transcripción junto al video. Arrastra para cambiar el tamaño.</string>
     <string name="settings_hide_transcript_hint">Desliza el encabezado de la transcripción hacia abajo (o a la derecha en vista dividida) para ocultarla. Los subtítulos siguen sincronizados mientras está oculta.</string>

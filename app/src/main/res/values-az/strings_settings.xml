@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">Sürüşdürməyə uyğun qat</string>
     <string name="settings_scroll_overlay_description">YouTube şərhlər və tövsiyələr üçün sürüşdürülə bilən qalarkən yığcam altyazılar.</string>
     <string name="settings_more_settings">Əlavə ayarlar</string>
+    <string name="settings_advanced_title">Qabaqcıl ayarlar</string>
+    <string name="settings_advanced_summary">İncə tənzimləmə, vərəqlər, reklamlar, yeniləmələr və AI</string>
     <string name="settings_landscape_split_title">Üfüqi bölünmüş görünüş</string>
     <string name="settings_landscape_split_description">Üfüqi qat söndürüləndə mətni videonun yanında göstərir. Ölçüsünü dəyişmək üçün sürüşdürün.</string>
     <string name="settings_hide_transcript_hint">Gizlətmək üçün mətn başlığını aşağı (bölünmüş görünüşdə sağa) sürüşdürün. Gizli olanda da altyazılar izlənməyə davam edir.</string>

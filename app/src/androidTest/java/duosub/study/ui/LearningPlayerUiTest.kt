@@ -79,6 +79,7 @@ class LearningPlayerUiTest {
         // Advanced controls live in collapsible sections under More settings.
         composeRule.onNodeWithText("More settings").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("portrait_panel_position_slider").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_section_layout").performScrollTo().performClick()
         composeRule.onNodeWithText("Portrait panel position").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("portrait_panel_position_slider")

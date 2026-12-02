@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">スクロールしやすいオーバーレイ</string>
     <string name="settings_scroll_overlay_description">YouTube のコメントやおすすめをスクロールできるまま、コンパクトな字幕を表示します。</string>
     <string name="settings_more_settings">その他の設定</string>
+    <string name="settings_advanced_title">詳細設定</string>
+    <string name="settings_advanced_summary">細かい調整、タブ、広告、アップデート、AI</string>
     <string name="settings_landscape_split_title">横向きの分割表示</string>
     <string name="settings_landscape_split_description">横向きのオーバーレイがオフのとき、動画の横にトランスクリプトを表示します。ドラッグでサイズを変更できます。</string>
     <string name="settings_hide_transcript_hint">トランスクリプトのヘッダーを下へ（分割表示では右へ）スワイプすると非表示になります。非表示中も字幕は追従し続けます。</string>

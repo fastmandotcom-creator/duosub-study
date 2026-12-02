@@ -3,10 +3,29 @@ package duosub.study.ui
 /** How long after closing the settings page it still reopens where it was (owner request 2026-10-31). */
 internal const val SETTINGS_PAGE_MEMORY_MILLIS = 3 * 60_000L
 
+/**
+ * Sections a learner rarely touches. They live under the collapsed "Advanced settings" card so the
+ * page opens on the controls used while watching a video. Every section stays reachable.
+ */
+internal val ADVANCED_SETTINGS_SECTIONS =
+    setOf(
+        MoreSettingsSection.LAYOUT,
+        MoreSettingsSection.COLORS,
+        MoreSettingsSection.OVERLAY,
+        MoreSettingsSection.TABS,
+        MoreSettingsSection.ADS,
+        MoreSettingsSection.UPDATES,
+        MoreSettingsSection.TV,
+        MoreSettingsSection.AI_ASSISTANT,
+    )
+
+internal fun isAdvancedSection(section: MoreSettingsSection): Boolean = section in ADVANCED_SETTINGS_SECTIONS
+
 /** Where the settings page was: the open "More settings" section and how far it was scrolled. */
 internal data class SettingsPagePlace(
     val openSection: MoreSettingsSection? = null,
     val scrollOffset: Int = 0,
+    val advancedExpanded: Boolean = false,
 )
 
 /**
@@ -43,7 +62,15 @@ internal fun settingsPlaceStillFresh(
 internal fun SettingsPageMemory.placeOnOpen(
     jumpToSection: MoreSettingsSection?,
     nowMillis: Long,
-): SettingsPagePlace = if (jumpToSection != null) SettingsPagePlace(openSection = jumpToSection) else placeToRestore(nowMillis)
+): SettingsPagePlace =
+    if (jumpToSection != null) {
+        SettingsPagePlace(
+            openSection = jumpToSection,
+            advancedExpanded = isAdvancedSection(jumpToSection),
+        )
+    } else {
+        placeToRestore(nowMillis)
+    }
 
 /** A quick tap on the peek button keeps the page see-through; a longer hold peeks only while held. */
 internal const val SETTINGS_PEEK_TAP_MILLIS = 300L

@@ -148,6 +148,7 @@ class AppNoticesUiTest {
                 )
             }
         }
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_section_updates").performScrollTo().performClick()
         composeRule.runOnIdle { assertTrue(preferences.getBoolean(UPDATE_REMINDERS_PREFERENCE, true)) }
         composeRule

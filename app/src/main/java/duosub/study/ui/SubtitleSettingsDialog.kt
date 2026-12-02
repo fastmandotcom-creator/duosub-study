@@ -44,6 +44,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.Tab
 import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.ViewDay
@@ -524,12 +525,18 @@ internal fun SubtitleSettingsDialog(
 ) {
     val languagePicker = remember { LanguagePickerState() }
     val restoredPlace = remember { pageMemory.placeOnOpen(jumpToSection, SystemClock.elapsedRealtime()) }
+    var advancedExpanded by remember { mutableStateOf(restoredPlace.advancedExpanded) }
     var openSection by remember { mutableStateOf(restoredPlace.openSection) }
     // Above the language picker's early return, so picking a language keeps the scroll position too.
     val scrollState = rememberScrollState(restoredPlace.scrollOffset)
     val sectionTops = remember { mutableStateMapOf<MoreSettingsSection, Int>() }
     DisposableEffect(pageMemory) {
-        onDispose { pageMemory.remember(SettingsPagePlace(openSection, scrollState.value), SystemClock.elapsedRealtime()) }
+        onDispose {
+            pageMemory.remember(
+                SettingsPagePlace(openSection, scrollState.value, advancedExpanded),
+                SystemClock.elapsedRealtime(),
+            )
+        }
     }
     LaunchedEffect(jumpToSection) {
         val section = jumpToSection ?: return@LaunchedEffect
@@ -560,6 +567,16 @@ internal fun SubtitleSettingsDialog(
     val sourceLabel =
         sourceLanguageLabel(sourcePreference, sourceChoices, autoLabel, currentInterfaceLocale())
 
+    fun revealSection(section: MoreSettingsSection) {
+        if (isAdvancedSection(section)) advancedExpanded = true
+        openSection = section
+    }
+
+    fun toggleAdvanced() {
+        advancedExpanded = !advancedExpanded
+        if (!advancedExpanded && openSection?.let(::isAdvancedSection) == true) openSection = null
+    }
+
     @Composable
     fun Section(
         section: MoreSettingsSection,
@@ -571,7 +588,10 @@ internal fun SubtitleSettingsDialog(
                 section = section,
                 icon = icon,
                 expanded = openSection == section,
-                onToggle = { openSection = toggleMoreSettingsSection(openSection, section) },
+                onToggle = {
+                    if (isAdvancedSection(section)) advancedExpanded = true
+                    openSection = toggleMoreSettingsSection(openSection, section)
+                },
                 content = content,
             )
         }
@@ -655,94 +675,12 @@ internal fun SubtitleSettingsDialog(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
-                    Section(MoreSettingsSection.LAYOUT, Icons.Default.ViewDay) {
-                        PortraitPanelPositionSettings(
-                            offsetFraction = portraitPanelOffsetFraction,
-                            onOffsetFractionChange = onPortraitPanelOffsetFractionChange,
-                            onReset = onResetPortraitPanelPosition,
-                            peekSlider = peek.panelPositionSlider,
-                        )
-                        SettingsSectionDivider()
-                        CaptionFormatSettings(captionFormat, onCaptionFormatChange)
-                        SettingsSectionDivider()
-                        ThirdLineSettings(thirdLine, onThirdLineChange, languagePicker::open)
-                        SettingsSectionDivider()
-                        SettingsSwitchRow(
-                            title = stringResource(R.string.settings_landscape_split_title),
-                            description = stringResource(R.string.settings_landscape_split_description),
-                            checked = landscapeSplitEnabled,
-                            onCheckedChange = onLandscapeSplitChange,
-                            testTag = "landscape_split_switch",
-                        )
-                        SettingsHint(
-                            stringResource(R.string.settings_hide_transcript_hint),
-                        )
-                    }
-
-                    Section(MoreSettingsSection.COLORS, Icons.Default.Palette) {
-                        SettingsSwitchRow(
-                            title = stringResource(R.string.settings_custom_colors_title),
-                            description = stringResource(R.string.settings_custom_colors_description),
-                            checked = customColorsEnabled,
-                            onCheckedChange = onCustomColorsChange,
-                            testTag = "custom_colors_switch",
-                        )
-                        if (customColorsEnabled) {
-                            SubtitleColorSwatchRow(
-                                title = stringResource(R.string.settings_original_color_title),
-                                selectedKey = originalColorKey,
-                                enabled = true,
-                                onColorChange = onOriginalColorChange,
-                                testTagPrefix = "original_color",
-                            )
-                            SubtitleColorSwatchRow(
-                                title = stringResource(R.string.settings_translated_color_title),
-                                selectedKey = translatedColorKey,
-                                enabled = true,
-                                onColorChange = onTranslatedColorChange,
-                                testTagPrefix = "translated_color",
-                            )
-                            SubtitleColorSwatchRow(
-                                title = stringResource(R.string.settings_highlight_color_title),
-                                selectedKey = highlightColorKey,
-                                enabled = wordHighlightEnabled,
-                                onColorChange = onHighlightColorChange,
-                                testTagPrefix = "highlight_color",
-                            )
-                        }
-                        SettingsSectionDivider()
-                        AdvancedAppearanceSettings()
-                    }
-
-                    Section(MoreSettingsSection.WORD_LEARNING, Icons.Default.School) {
-                        WordLearningSettings(
-                            autoPronounce = autoPronounce,
-                            onAutoPronounceChange = onAutoPronounceChange,
-                            wordLearningEnabled = wordLearningEnabled,
-                            onWordLearningChange = onWordLearningChange,
-                            wordLearningTarget = wordLearningTarget,
-                            onWordLearningTargetChange = onWordLearningTargetChange,
-                            tapToLearnEnabled = tapToLearnEnabled,
-                            onTapToLearnChange = onTapToLearnChange,
-                            wordLearningActiveOnly = wordLearningActiveOnly,
-                            onWordLearningActiveOnlyChange = onWordLearningActiveOnlyChange,
-                        )
-                    }
-
-                    Section(MoreSettingsSection.STUDY, Icons.Default.AutoStories) {
-                        StudyToolsSettingsSection()
-                    }
-
-                    Section(MoreSettingsSection.OVERLAY, Icons.Default.Fullscreen) {
-                        OverlaySettings(lockOverlayToVideo, onLockOverlayToVideoChange)
-                    }
-
                     Section(MoreSettingsSection.TRANSLATION, Icons.Default.Translate) {
                         if (translationEngineActions != null) {
                             OnlineTranslationSettingsRows(
                                 onlineTranslation,
                                 translationEngineActions,
-                                onOpenAiSettings = aiAssistant?.let { { openSection = MoreSettingsSection.AI_ASSISTANT } },
+                                onOpenAiSettings = aiAssistant?.let { { revealSection(MoreSettingsSection.AI_ASSISTANT) } },
                             )
                         }
                         SettingsSwitchRow(
@@ -772,25 +710,116 @@ internal fun SubtitleSettingsDialog(
                         }
                     }
 
-                    Section(MoreSettingsSection.TABS, Icons.Default.Tab) {
-                        YouTubeTabsSettingsSection()
+                    Section(MoreSettingsSection.WORD_LEARNING, Icons.Default.School) {
+                        WordLearningSettings(
+                            autoPronounce = autoPronounce,
+                            onAutoPronounceChange = onAutoPronounceChange,
+                            wordLearningEnabled = wordLearningEnabled,
+                            onWordLearningChange = onWordLearningChange,
+                            wordLearningTarget = wordLearningTarget,
+                            onWordLearningTargetChange = onWordLearningTargetChange,
+                            tapToLearnEnabled = tapToLearnEnabled,
+                            onTapToLearnChange = onTapToLearnChange,
+                            wordLearningActiveOnly = wordLearningActiveOnly,
+                            onWordLearningActiveOnlyChange = onWordLearningActiveOnlyChange,
+                        )
                     }
 
-                    Section(MoreSettingsSection.ADS, Icons.Default.FastForward) {
-                        AdSkipSettingsSection()
+                    Section(MoreSettingsSection.STUDY, Icons.Default.AutoStories) {
+                        StudyToolsSettingsSection()
                     }
 
-                    Section(MoreSettingsSection.UPDATES, Icons.Default.SystemUpdate) {
-                        AppUpdateSettingsSection()
-                    }
-
-                    Section(MoreSettingsSection.TV, Icons.Default.Tv) {
-                        TvLayoutSettingsSection()
-                    }
-
-                    if (aiAssistant != null) {
-                        Section(MoreSettingsSection.AI_ASSISTANT, Icons.Default.AutoAwesome) {
-                            AiAssistantSettingsSection(aiAssistant, nested = true)
+                    SettingsExpandableCard(
+                        title = stringResource(R.string.settings_advanced_title),
+                        summary = stringResource(R.string.settings_advanced_summary),
+                        icon = Icons.Default.Tune,
+                        expanded = advancedExpanded,
+                        onToggle = ::toggleAdvanced,
+                        testTag = "settings_advanced",
+                    ) {
+                        Section(MoreSettingsSection.LAYOUT, Icons.Default.ViewDay) {
+                            PortraitPanelPositionSettings(
+                                offsetFraction = portraitPanelOffsetFraction,
+                                onOffsetFractionChange = onPortraitPanelOffsetFractionChange,
+                                onReset = onResetPortraitPanelPosition,
+                                peekSlider = peek.panelPositionSlider,
+                            )
+                            SettingsSectionDivider()
+                            CaptionFormatSettings(captionFormat, onCaptionFormatChange)
+                            SettingsSectionDivider()
+                            ThirdLineSettings(thirdLine, onThirdLineChange, languagePicker::open)
+                            SettingsSectionDivider()
+                            SettingsSwitchRow(
+                                title = stringResource(R.string.settings_landscape_split_title),
+                                description = stringResource(R.string.settings_landscape_split_description),
+                                checked = landscapeSplitEnabled,
+                                onCheckedChange = onLandscapeSplitChange,
+                                testTag = "landscape_split_switch",
+                            )
+                            SettingsHint(
+                                stringResource(R.string.settings_hide_transcript_hint),
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.COLORS, Icons.Default.Palette) {
+                            SettingsSwitchRow(
+                                title = stringResource(R.string.settings_custom_colors_title),
+                                description = stringResource(R.string.settings_custom_colors_description),
+                                checked = customColorsEnabled,
+                                onCheckedChange = onCustomColorsChange,
+                                testTag = "custom_colors_switch",
+                            )
+                            if (customColorsEnabled) {
+                                SubtitleColorSwatchRow(
+                                    title = stringResource(R.string.settings_original_color_title),
+                                    selectedKey = originalColorKey,
+                                    enabled = true,
+                                    onColorChange = onOriginalColorChange,
+                                    testTagPrefix = "original_color",
+                                )
+                                SubtitleColorSwatchRow(
+                                    title = stringResource(R.string.settings_translated_color_title),
+                                    selectedKey = translatedColorKey,
+                                    enabled = true,
+                                    onColorChange = onTranslatedColorChange,
+                                    testTagPrefix = "translated_color",
+                                )
+                                SubtitleColorSwatchRow(
+                                    title = stringResource(R.string.settings_highlight_color_title),
+                                    selectedKey = highlightColorKey,
+                                    enabled = wordHighlightEnabled,
+                                    onColorChange = onHighlightColorChange,
+                                    testTagPrefix = "highlight_color",
+                                )
+                            }
+                            SettingsSectionDivider()
+                            AdvancedAppearanceSettings()
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.OVERLAY, Icons.Default.Fullscreen) {
+                            OverlaySettings(lockOverlayToVideo, onLockOverlayToVideoChange)
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.TABS, Icons.Default.Tab) {
+                            YouTubeTabsSettingsSection()
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.ADS, Icons.Default.FastForward) {
+                            AdSkipSettingsSection()
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.UPDATES, Icons.Default.SystemUpdate) {
+                            AppUpdateSettingsSection()
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Section(MoreSettingsSection.TV, Icons.Default.Tv) {
+                            TvLayoutSettingsSection()
+                        }
+                        if (aiAssistant != null) {
+                            Spacer(Modifier.height(8.dp))
+                            Section(MoreSettingsSection.AI_ASSISTANT, Icons.Default.AutoAwesome) {
+                                AiAssistantSettingsSection(aiAssistant, nested = true)
+                            }
                         }
                     }
 

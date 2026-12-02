@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -62,6 +63,7 @@ class SettingsPageMemoryUiTest {
     @Test
     fun reopeningTheSettingsPageKeepsTheOpenSectionAndScrollPosition() {
         showSettings(SettingsPageMemory())
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_section_layout").performScrollTo().performClick()
         composeRule.onNodeWithTag("portrait_panel_position_slider").performScrollTo().assertIsDisplayed()
 
@@ -72,6 +74,27 @@ class SettingsPageMemoryUiTest {
         // No scrolling this time: the page reopens where it was.
         composeRule.onNodeWithTag("portrait_panel_position_slider").assertIsDisplayed()
         saveUiEvidence("settings-reopened-at-layout")
+    }
+
+    @Test
+    fun advancedSectionsStayHiddenUntilTheCardIsOpened() {
+        showSettings(SettingsPageMemory())
+
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_section_layout").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings_section_ai_assistant").assertDoesNotExist()
+        composeRule.onNodeWithTag("settings_section_translation").performScrollTo().assertIsDisplayed()
+
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_section_layout").performScrollTo().assertIsDisplayed()
+
+        // Collapsing advanced also closes the section that was open inside it.
+        composeRule.onNodeWithTag("settings_section_layout").performScrollTo().performClick()
+        composeRule.onNodeWithTag("portrait_panel_position_slider").assertIsDisplayed()
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
+        composeRule.onNodeWithTag("portrait_panel_position_slider").assertDoesNotExist()
+        saveUiEvidence("settings-advanced-collapsed")
     }
 
     @Test

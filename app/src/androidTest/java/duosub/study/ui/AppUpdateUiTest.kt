@@ -62,6 +62,7 @@ class AppUpdateUiTest {
                 )
             }
         }
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_section_updates").performScrollTo().performClick()
         composeRule.runOnIdle { assertFalse(preferences.getBoolean(APP_AUTO_UPDATE_PREFERENCE, false)) }
         composeRule

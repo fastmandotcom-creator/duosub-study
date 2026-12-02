@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">스크롤 친화 오버레이</string>
     <string name="settings_scroll_overlay_description">YouTube에서 댓글과 추천 영상을 계속 스크롤하면서 간단한 자막을 볼 수 있어요.</string>
     <string name="settings_more_settings">추가 설정</string>
+    <string name="settings_advanced_title">고급 설정</string>
+    <string name="settings_advanced_summary">세부 조정, 탭, 광고, 업데이트, AI</string>
     <string name="settings_landscape_split_title">가로 분할 화면</string>
     <string name="settings_landscape_split_description">가로 오버레이를 끄면 영상 옆에 스크립트를 표시해요. 드래그해서 크기를 조절하세요.</string>
     <string name="settings_hide_transcript_hint">스크립트 헤더를 아래로(분할 화면에서는 오른쪽으로) 밀면 숨겨져요. 숨겨진 동안에도 자막은 계속 따라가요.</string>

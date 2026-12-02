@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">Scroll-friendly overlay</string>
     <string name="settings_scroll_overlay_description">Compact captions while YouTube stays scrollable for comments and recommendations.</string>
     <string name="settings_more_settings">More settings</string>
+    <string name="settings_advanced_title">Advanced settings</string>
+    <string name="settings_advanced_summary">Fine-tuning, tabs, ads, updates and AI</string>
     <string name="settings_landscape_split_title">Landscape split view</string>
     <string name="settings_landscape_split_description">With the landscape overlay off, show the transcript beside the video. Drag to resize.</string>
     <string name="settings_hide_transcript_hint">Swipe the transcript header down (or right in split view) to hide it. Captions keep tracking while hidden.</string>

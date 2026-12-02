@@ -42,10 +42,40 @@ class SettingsPageMemoryTest {
         memory.remember(SettingsPagePlace(MoreSettingsSection.COLORS, scrollOffset = 900), nowMillis = 0)
 
         assertEquals(
-            SettingsPagePlace(MoreSettingsSection.LAYOUT, scrollOffset = 0),
+            SettingsPagePlace(MoreSettingsSection.LAYOUT, scrollOffset = 0, advancedExpanded = true),
             memory.placeOnOpen(MoreSettingsSection.LAYOUT, nowMillis = 1_000),
         )
-        assertEquals(SettingsPagePlace(MoreSettingsSection.COLORS, scrollOffset = 900), memory.placeOnOpen(null, nowMillis = 1_000))
+        assertEquals(
+            SettingsPagePlace(MoreSettingsSection.COLORS, scrollOffset = 900),
+            memory.placeOnOpen(null, nowMillis = 1_000),
+        )
+    }
+
+    @Test
+    fun aJumpToAnAdvancedSectionOpensTheAdvancedCard() {
+        val memory = SettingsPageMemory()
+
+        assertTrue(isAdvancedSection(MoreSettingsSection.AI_ASSISTANT))
+        assertFalse(isAdvancedSection(MoreSettingsSection.TRANSLATION))
+        assertEquals(
+            SettingsPagePlace(MoreSettingsSection.AI_ASSISTANT, advancedExpanded = true),
+            memory.placeOnOpen(MoreSettingsSection.AI_ASSISTANT, nowMillis = 1_000),
+        )
+        assertFalse(memory.placeOnOpen(MoreSettingsSection.STUDY, nowMillis = 1_000).advancedExpanded)
+    }
+
+    @Test
+    fun reopeningRestoresTheAdvancedCardStateAlongWithThePlace() {
+        val memory = SettingsPageMemory()
+        memory.remember(
+            SettingsPagePlace(MoreSettingsSection.LAYOUT, scrollOffset = 700, advancedExpanded = true),
+            nowMillis = 0,
+        )
+
+        assertEquals(
+            SettingsPagePlace(MoreSettingsSection.LAYOUT, scrollOffset = 700, advancedExpanded = true),
+            memory.placeToRestore(nowMillis = 1_000),
+        )
     }
 
     @Test

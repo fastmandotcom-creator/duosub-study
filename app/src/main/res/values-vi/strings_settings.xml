@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">Lớp phủ tiện cuộn</string>
     <string name="settings_scroll_overlay_description">Phụ đề gọn trong khi bạn vẫn cuộn được YouTube để xem bình luận và đề xuất.</string>
     <string name="settings_more_settings">Cài đặt khác</string>
+    <string name="settings_advanced_title">Cài đặt nâng cao</string>
+    <string name="settings_advanced_summary">Tinh chỉnh, tab, quảng cáo, cập nhật và AI</string>
     <string name="settings_landscape_split_title">Chia đôi màn hình khi xoay ngang</string>
     <string name="settings_landscape_split_description">Khi tắt lớp phủ ở chế độ ngang, hiện bản chép lời bên cạnh video. Kéo để đổi kích thước.</string>
     <string name="settings_hide_transcript_hint">Vuốt tiêu đề bản chép lời xuống (hoặc sang phải khi chia đôi màn hình) để ẩn. Phụ đề vẫn tiếp tục chạy theo khi bị ẩn.</string>

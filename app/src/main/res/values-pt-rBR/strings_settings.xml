@@ -91,6 +91,8 @@
     <string name="settings_scroll_overlay_title">Sobreposição que permite rolagem</string>
     <string name="settings_scroll_overlay_description">Legendas compactas enquanto o YouTube continua rolável para comentários e recomendações.</string>
     <string name="settings_more_settings">Mais configurações</string>
+    <string name="settings_advanced_title">Configurações avançadas</string>
+    <string name="settings_advanced_summary">Ajustes, abas, anúncios, atualizações e IA</string>
     <string name="settings_landscape_split_title">Tela dividida na horizontal</string>
     <string name="settings_landscape_split_description">Com a sobreposição na horizontal desativada, mostra a transcrição ao lado do vídeo. Arraste para redimensionar.</string>
     <string name="settings_hide_transcript_hint">Deslize o cabeçalho da transcrição para baixo (ou para a direita na tela dividida) para ocultá-la. As legendas continuam sincronizadas enquanto ela está oculta.</string>

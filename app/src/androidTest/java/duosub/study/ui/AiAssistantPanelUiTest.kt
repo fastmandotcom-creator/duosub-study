@@ -615,6 +615,7 @@ class AiAssistantPanelUiTest {
                 }
             }
         }
+        composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_section_ai_assistant").performScrollTo().performClick()
         composeRule
             .onNodeWithTag("ai_service_menu")
