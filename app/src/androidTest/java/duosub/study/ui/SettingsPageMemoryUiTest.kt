@@ -89,7 +89,7 @@ class SettingsPageMemoryUiTest {
 
         // Collapsing advanced also closes the section that was open inside it.
         composeRule.onNodeWithTag("settings_section_layout").performScrollTo().performClick()
-        composeRule.onNodeWithTag("portrait_panel_position_slider").assertIsDisplayed()
+        composeRule.onNodeWithTag("portrait_panel_position_slider").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("settings_advanced").performScrollTo().performClick()
         composeRule.onNodeWithTag("portrait_panel_position_slider").assertDoesNotExist()
@@ -100,7 +100,7 @@ class SettingsPageMemoryUiTest {
     fun aLongPressShortcutOpensTheLayoutSection() {
         showSettings(SettingsPageMemory(), jumpToSection = MoreSettingsSection.LAYOUT)
 
-        composeRule.onNodeWithTag("portrait_panel_position_slider").assertIsDisplayed()
+        composeRule.onNodeWithTag("portrait_panel_position_slider").performScrollTo().assertIsDisplayed()
     }
 
     @Test

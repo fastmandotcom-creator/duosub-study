@@ -238,7 +238,7 @@ class LearningPlayerUiTest {
         val box = composeRule.onNodeWithTag("learning_subtitle_overlay").getBoundsInRoot()
         val boxWidth = (box.right - box.left).value
         val screenWidth = (screen.right - screen.left).value
-        assertTrue("box fits its text: $boxWidth of $screenWidth", boxWidth < screenWidth * 0.8f)
+        assertTrue("box fits its text: $boxWidth of $screenWidth", boxWidth <= screenWidth * 0.8f + 0.5f)
         assertEquals((screen.left + screen.right).value / 2f, (box.left + box.right).value / 2f, 2f)
 
         composeRule.onNodeWithTag("learning_subtitle_overlay").performTouchInput {

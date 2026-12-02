@@ -65,8 +65,8 @@ class SubtitleUiTest {
             }
         }
 
-        composeRule.onNodeWithText("Original language").assertIsDisplayed()
-        composeRule.onNodeWithText("Translate to").assertIsDisplayed()
+        composeRule.onNodeWithText("Line 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Line 2").assertIsDisplayed()
         composeRule.onNodeWithText("Vietnamese").assertIsDisplayed()
         saveUiEvidence("settings")
         composeRule.onNodeWithText("Focus").assertDoesNotExist()

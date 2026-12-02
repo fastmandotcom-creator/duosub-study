@@ -1,9 +1,10 @@
 package duosub.study.ui
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -19,7 +20,7 @@ class LanguageSetupScreenTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun continueRequiresBothLanguagesAndReportsChoices() {
+    fun continueReportsBothLanguages() {
         var completed: Pair<String, String>? = null
         composeRule.setContent {
             DuoSubTheme {
@@ -31,13 +32,13 @@ class LanguageSetupScreenTest {
         }
 
         composeRule.onNodeWithTag("language_setup_screen").assertIsDisplayed()
-        composeRule.onNodeWithTag("onboarding_continue").assertIsNotEnabled()
+        // Both lines are preselected (native Vietnamese, learning English) with no way to clear them.
+        composeRule.onNodeWithTag("onboarding_continue").assertIsEnabled()
 
         composeRule.onNodeWithTag("native_language_picker").performClick()
         composeRule.onNodeWithTag("language_search").performTextInput("Viet")
         composeRule.onNodeWithTag("language_option_native_vi").performClick()
         composeRule.onNodeWithText("Vietnamese").assertIsDisplayed()
-        composeRule.onNodeWithTag("onboarding_continue").assertIsNotEnabled()
 
         composeRule.onNodeWithTag("learning_language_picker").performClick()
         composeRule.onNodeWithTag("language_search").performTextInput("Japanese")
@@ -79,11 +80,14 @@ class LanguageSetupScreenTest {
         composeRule.onNodeWithTag("native_language_picker").performClick()
         composeRule.onNodeWithTag("language_search").performTextInput("Engl")
         composeRule.onNodeWithTag("language_option_native_en").performClick()
-        composeRule.onNodeWithText("English").assertIsDisplayed()
+        // Native line 1 is now English too; the learning line already defaults to English.
+        composeRule.onAllNodesWithText("English").assertCountEquals(2)
 
         composeRule.onNodeWithTag("native_language_picker").performClick()
         composeRule.onNodeWithTag("language_search").performTextInput("Jap")
         composeRule.onNodeWithTag("language_option_native_ja").performClick()
-        composeRule.onNodeWithText("Japanese").assertIsDisplayed()
+        // Changing native language updates line 1 without touching the learning line.
+        composeRule.onAllNodesWithText("Japanese").assertCountEquals(1)
+        composeRule.onAllNodesWithText("English").assertCountEquals(1)
     }
 }

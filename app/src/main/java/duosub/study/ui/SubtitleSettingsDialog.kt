@@ -70,7 +70,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -82,7 +81,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -529,7 +528,11 @@ internal fun SubtitleSettingsDialog(
     var openSection by remember { mutableStateOf(restoredPlace.openSection) }
     // Above the language picker's early return, so picking a language keeps the scroll position too.
     val scrollState = rememberScrollState(restoredPlace.scrollOffset)
-    val sectionTops = remember { mutableStateMapOf<MoreSettingsSection, Int>() }
+    // Jump offset in scroll-content coordinates. Sections inside the Advanced card are not direct
+    // children of the page Column, so `positionInParent` would be wrong; measure window positions
+    // and convert against the scrollable's own top, scrolling the section header to the top.
+    var pageWindowY by remember { mutableStateOf<Float?>(null) }
+    var targetWindowY by remember { mutableStateOf<Pair<MoreSettingsSection, Float>?>(null) }
     DisposableEffect(pageMemory) {
         onDispose {
             pageMemory.remember(
@@ -540,7 +543,11 @@ internal fun SubtitleSettingsDialog(
     }
     LaunchedEffect(jumpToSection) {
         val section = jumpToSection ?: return@LaunchedEffect
-        scrollState.scrollTo(snapshotFlow { sectionTops[section] }.filterNotNull().first())
+        if (isAdvancedSection(section)) advancedExpanded = true
+        openSection = section
+        val target = snapshotFlow { targetWindowY }.filterNotNull().first { it.first == section }.second
+        val pageTop = snapshotFlow { pageWindowY }.filterNotNull().first()
+        scrollState.scrollTo((scrollState.value + target - pageTop).roundToInt())
     }
     val peek = rememberSettingsPeekState()
     val pageAlpha by animateFloatAsState(peek.pageAlpha, tween(SETTINGS_PEEK_FADE_MILLIS), label = "settings_page_alpha")
@@ -583,7 +590,11 @@ internal fun SubtitleSettingsDialog(
         icon: ImageVector,
         content: @Composable ColumnScope.() -> Unit,
     ) {
-        Box(Modifier.fillMaxWidth().onPlaced { sectionTops[section] = it.positionInParent().y.roundToInt() }) {
+        Box(
+            Modifier.fillMaxWidth().onPlaced {
+                if (section == jumpToSection) targetWindowY = section to it.positionInWindow().y
+            },
+        ) {
             ExpandableSettingsSection(
                 section = section,
                 icon = icon,
@@ -614,6 +625,7 @@ internal fun SubtitleSettingsDialog(
                         Modifier
                             .weight(1f)
                             .verticalScroll(scrollState)
+                            .onPlaced { pageWindowY = it.positionInWindow().y }
                             .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
