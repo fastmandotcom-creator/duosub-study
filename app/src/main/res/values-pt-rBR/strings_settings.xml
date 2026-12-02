@@ -50,7 +50,7 @@
     <string name="settings_app_colors_title">Cores do app</string>
     <string name="settings_app_colors_hint">Muda os fundos, cartões, menus e textos de todo o app. A sobreposição no vídeo mantém o próprio fundo.</string>
     <string name="settings_section_layout_title">Layout e formato</string>
-    <string name="settings_section_layout_summary">Posição do painel, formato das legendas, tela dividida</string>
+    <string name="settings_section_layout_summary">Posição do painel, terceira linha, tela dividida</string>
     <string name="settings_section_colors_title">Cores e tema</string>
     <string name="settings_section_colors_summary">Cores das legendas, fundo da sobreposição, cores e destaque do app</string>
     <string name="settings_section_word_learning_title">Aprendizado de palavras</string>

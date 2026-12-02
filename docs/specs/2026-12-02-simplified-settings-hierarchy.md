@@ -41,7 +41,9 @@ the video and subtitles, so the clutter is concentrated in this one shared setti
   existing "More settings" heading come the three learning sections a learner actually adjusts:
   Captions & translation, Word learning, Study tools. A new collapsed "Advanced settings" card
   holds the other eight sections: Layout & format, Colors & theme, Overlay & fullscreen,
-  YouTube tabs, Ads & sponsors, App updates, Android TV (beta), AI assistant.
+  YouTube tabs, Ads & sponsors, App updates, Android TV (beta), AI assistant. The follow-up
+  reading spec moved Caption format into the visible Reading card; Layout & format now holds
+  panel position, third line, split view and its hint.
 - **Advanced card.** Collapsed on a fresh open. Tapping it expands it; inside it, sections behave
   exactly as today (one open at a time). Collapsing it closes the inner section too. All section
   titles, summaries, icons and test tags stay the same.
@@ -121,8 +123,31 @@ version constant is edited.
 
 ## Implementation result
 
-_Filled after implementation._
+- `ui/SettingsPageMemory.kt`: `SettingsPagePlace` carries `advancedExpanded`; `ADVANCED_SETTINGS_SECTIONS`
+  and `isAdvancedSection` classify the eight rare sections; `placeOnOpen` expands Advanced for a
+  shortcut into it.
+- `ui/SubtitleSettingsDialog.kt`: the page keeps Languages, Reading and Default view; the three
+  learning sections stay visible; one `SettingsExpandableCard` ("Advanced settings") holds the
+  other eight. `revealSection` and section taps expand Advanced when needed, and collapsing it
+  closes an inner section.
+- Nine `strings_settings.xml` files: added `settings_advanced_title` and
+  `settings_advanced_summary`; the Layout summary now names panel position, third line and split
+  view instead of caption format.
+- `test/.../SettingsPageMemoryTest.kt`: advanced-section classification, jump expansion and page
+  memory coverage. `androidTest/.../SettingsPageMemoryUiTest.kt`: advanced sections absent until
+  the card opens, then reachable; collapse closes the inner section. Six existing instrumented
+  tests tap `settings_advanced` before opening an advanced section; none was skipped or loosened.
+- Follow-up reading change (commit `2a9a925`,
+  [spec](2026-12-02-subtitle-reading-comfort.md)) moved Caption format into the Reading card.
 
 ## Validation result
 
-_Filled after validation; passed / failed / not run are distinguished explicitly._
+- Formatting: `./gradlew formatReport` then `python3 tools/check_format_ratchet.py` passed locally
+  after clearing the pre-existing ktlint debt on `main` (no budget increase).
+- Complexity: `./gradlew complexityCheck` passed locally after correcting the stale
+  `DuoSubApp.kt` baseline path to `DualSubApp.kt` (same exemption, no new allowance).
+- Unit tests, lint, APK build, managed-device tests: CI-only (no local Android SDK at the time);
+  manual Android build workflow run `46806002661` is the evidence path. Earlier runs
+  `46802934963` (format + v2 test import) and `46803981654` (stale detekt baseline; device job
+  canceled by the newer run) failed and are superseded, not counted as passed.
+- Physical-device and live-YouTube checks: not run by this agent.

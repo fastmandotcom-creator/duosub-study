@@ -50,7 +50,7 @@
     <string name="settings_app_colors_title">Tətbiq rəngləri</string>
     <string name="settings_app_colors_hint">Bütün tətbiqin fonlarını, kartlarını, menyularını və mətnini dəyişir. Videonun üzərindəki qat öz fonunu saxlayır.</string>
     <string name="settings_section_layout_title">Düzülüş və format</string>
-    <string name="settings_section_layout_summary">Panelin yeri, altyazı formatı, bölünmüş görünüş</string>
+    <string name="settings_section_layout_summary">Panelin yeri, üçüncü sətir, bölünmüş görünüş</string>
     <string name="settings_section_colors_title">Rənglər və mövzu</string>
     <string name="settings_section_colors_summary">Altyazı rəngləri, qatın fonu, tətbiq rəngləri və vurğu</string>
     <string name="settings_section_word_learning_title">Söz öyrənmə</string>

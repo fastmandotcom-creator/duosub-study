@@ -50,7 +50,7 @@
     <string name="settings_app_colors_title">应用颜色</string>
     <string name="settings_app_colors_hint">更改整个应用的背景、卡片、菜单和文字颜色。视频上的叠加字幕保留自己的背景。</string>
     <string name="settings_section_layout_title">布局与格式</string>
-    <string name="settings_section_layout_summary">面板位置、字幕格式、分屏视图</string>
+    <string name="settings_section_layout_summary">面板位置、第三行、分屏视图</string>
     <string name="settings_section_colors_title">颜色与主题</string>
     <string name="settings_section_colors_summary">字幕颜色、悬浮层背景、应用颜色和强调色</string>
     <string name="settings_section_word_learning_title">单词学习</string>
